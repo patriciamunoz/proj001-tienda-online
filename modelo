@@ -1,0 +1,67 @@
+Part1:
+
+model
+    entities:
+    -- cliente
+    -- producto
+    -- pedido
+
+    value objects:
+    -- dinero
+    -- direccion
+    -- email
+    -- precio ?? quizas con Dinero es suficiente
+    -- cantidad
+    -- estado del pedido
+
+
+repository
+
+service
+
+
+
+Terminos principales del lenguaje ubicuo:
+Cliente, cliente activo/desactivado, Producto, Catálogo, producto disponible/desactivado, Pedido, Línea de pedido, Precio aplicado, Cantidad, Importe de línea, Importe total, Estado del pedido, crear / añadir producto / confirmar / enviar / cancelar pedido.
+
+
+
+Part 2:
+
+Entidades: Cliente, Pedido, Producto, LineaPedido son entidades porque sus valores pueden cambiar en el tiempo.
+
+Objetos Valor: Dinero, direccion, email, precio, cantidad, estado del pedido (enum).
+
+Email no nulo y con formato de email (regEx)
+Dinero: la cantidad no puede ser negativa y debe tener moneda
+Direccion: Debe tener calle, ciudad, cp, no pueden estar vacíos
+Precio: > 0, tiene que ser positivo
+Cantidad: > 0, tiene que ser positivo
+
+Agregados (por Id):
+Cliente -> Email, Direccion
+Producto -> Precio
+Pedido -> Lista de LineaPedido
+
+Pedido contiene ClienteId.
+LineaPedido contiene ProductoId
+
+Reglas de protección:
+    Por pedido:
+        Cantidad > 0 (ya lo valida el propio objeto de valor)
+        Precio por linea: Calculo precio * cantidad.
+        Precio total: Suma precio por linea
+        Si al agregar un producto, ya existe una linea de pedido se aumenta la cantidad
+        No se añaden productos si el pedido !PENDIENTE
+        No se confirma pedido si cantidad de LineaPedido <= 0
+        Solo se cancela si pedido === ENVIADO
+        Solo se confirma si pedido === PENDIENTE
+    Por producto:
+        Precio > 0 (ya lo valida el propio objeto de valor)
+        Activo -> Inactivo y viceversa
+    Cliente:
+        Activo -> Inactivo y viceversa
+        Contiene email (formato ya lo valida el propio objeto de valor)
+        Contiene direccion (formato ya lo valida el propio objeto de valor)
+
+
